@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Frames - Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top"> <!-- ID används för "Till toppen"-länken -->
+
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="bilder/logo.png" alt="Wire Frames logotyp">
+            </a>
+        </div>
+
+        <!-- Hamburgermeny-knapp -->
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+        <!-- Huvudnavigering -->
+        <nav>
+            <ul id="main-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html">Tour</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h2>Contact The Band</h2>
+        <p>Fill out and send the form below and we will get back to you as soon as we can!</p>
+
+        <!-- Formulär -->
+        <form id="contact-form">
+            <fieldset>
+                <legend>Contact Form</legend>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="First and Last Name">
+
+                <label for="epost">E-mail:</label>
+                <input type="email" id="epost" name="epost" placeholder="name@domain.com">
+
+                <label for="status">Status:</label>
+                <select id="status" name="status">
+                    <option value="fan">Fan</option>
+                    <option value="press">Press/Journalist</option>
+                    <option value="booking">Festival/Artist Booker</option>
+                    <option value="band">Band</option>
+                    <option value="studio">Studio</option>
+                    <option value="label">Record Label</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="nyhetsbrev" name="nyhetsbrev">
+                    Sign Up For Our Newsletter
+                </label>
+
+                <label for="meddelande">Message:</label>
+                <textarea id="meddelande" name="meddelande" rows="5"></textarea>
+
+                <input type="submit" value="Send">
+                <input type="reset" value="Reset">
+            </fieldset>
+        </form>
+
+        <!-- Bekräftelse-meddelande -->
+        <div id="confirmation" style="display:none;">
+            Thank you! Your message has been sent. We'll get back to you as soon as possible! - Wire Frames
+        </div>
+    </main>
+
+    <script>
+        // Formulärfunktionalitet
+        const form = document.getElementById('contact-form');
+        const confirmation = document.getElementById('confirmation');
+
+        // Visa bekräftelse och reset formulär vid submit
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Hindra standard submit
+            confirmation.style.display = "block"; // Visa meddelandet
+            form.reset(); // Rensa formuläret
+        });
+
+        // Hamburgermeny
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainMenu = document.getElementById('main-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('show');
+        });
+    </script>
+
+    <footer>
+        <a href="#top" id="fixed-button">To the top ↑</a> <!-- Länk till toppen -->
+        <p>© 2025 Wire Frames – All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

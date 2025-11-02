@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Frames - Merch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top">  <!-- ID används för "Till toppen"-länken -->
+
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="bilder/logo.png" alt="Wire Frames logotyp">
+            </a>
+        </div>
+
+        <!-- Hamburgermeny-knapp -->
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+        <!-- Huvudnavigering -->
+        <nav>
+            <ul id="main-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html">Tour</a></li>
+                <li><a href="merch.html" class="active">Merch</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <h2 class="section-title">Merch</h2>
+
+        <!-- Merch articlar -->
+        <div class="merch-container">
+            <div class="merch-card" data-name="Band T-shirt" data-price="299">
+                <img src="bilder/tshirt.jpg" alt="En bild på en T-Shirt med Wire Frames logotyp" class="clickable">
+                <h3>Band T-shirt - S</h3>
+                <p>299 kr</p>
+                <button class="buy-btn clear-cart-btn">Buy</button>
+            </div>
+
+            <div class="merch-card" data-name="Hoodie" data-price="499">
+                <img src="bilder/hoodie.jpg" alt="En bild på en hoodie-tröja med Wire Frames logotyp" class="clickable">
+                <h3>Hoodie - M</h3>
+                <p>499 kr</p>
+                <button class="buy-btn clear-cart-btn">Buy</button>
+            </div>
+
+            <div class="merch-card" data-name="Cap" data-price="199">
+                <img src="bilder/cap.jpg" alt="En bild på en keps med Wire Frames logotyp" class="clickable">
+                <h3>Cap</h3>
+                <p>199 kr</p>
+                <button class="buy-btn clear-cart-btn">Buy</button>
+            </div>
+
+            <div class="merch-card" data-name="Poster" data-price="149">
+                <img src="bilder/poster.jpg" alt="En bild på en poster med Wire Frames logotyp" class="clickable">
+                <h3>Poster</h3>
+                <p>149 kr</p>
+                <button class="buy-btn clear-cart-btn">Buy</button>
+            </div>
+        </div>
+
+        <div class="cart">
+            <h3>Cart</h3>
+            <ul id="cart-items">
+                <li>Your cart is empty</li>
+            </ul>
+            <div class="cart-total">Total: 0 kr</div>
+            <button class="clear-cart-btn" id="place-order">Place Order</button>
+            <button class="clear-cart-btn" id="clear-cart">Empty cart</button>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+            alt="Förhandsvisning av produkt">
+    </div>
+
+    <script>
+        // === Variabler för varukorg ===
+        const cart = [];
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.querySelector('.cart-total');
+        const clearCartBtn = document.getElementById('clear-cart');
+
+        // === Uppdaterar innehåll och total i varukorgen ===
+        function updateCart() {
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<li>Your cart is empty</li>';
+                cartTotal.textContent = 'Total: 0 kr';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - ${item.price} kr`;
+                cartItems.appendChild(li);
+                total += parseInt(item.price);
+            });
+
+            cartTotal.textContent = `Total: ${total} kr`;
+        }
+
+        // === Lägger till produkt i varukorgen ===
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.parentElement;
+                const name = card.getAttribute('data-name');
+                const price = card.getAttribute('data-price');
+                cart.push({ name, price });
+                updateCart();
+            });
+        });
+
+        // === Tömmer varukorgen ===
+        clearCartBtn.addEventListener('click', () => {
+            cart.length = 0;
+            updateCart();
+        });
+
+        // === Skickar fiktiv beställning ===
+        const placeOrderBtn = document.getElementById('place-order');
+        placeOrderBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+            } else {
+                alert(`Thank you for your order of ${cart.length} item(s)! Total: ${cart.reduce((sum, item) => sum + parseInt(item.price), 0)} kr`);
+                cart.length = 0;
+                updateCart();
+            }
+        });
+
+        // === Initierar varukorg ===
+        updateCart();
+
+        // === Lightbox-element ===
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const close = document.querySelector(".close");
+
+        // === Öppnar lightbox vid klick på bild ===
+        document.querySelectorAll(".clickable").forEach(img => {
+            img.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+            });
+        });
+
+        // === Stänger lightbox vid klick på X ===
+        close.addEventListener("click", () => lightbox.style.display = "none");
+
+        // === Stänger lightbox vid klick utanför bilden ===
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) lightbox.style.display = "none";
+        });
+
+        // === Hamburgermeny  ===
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainMenu = document.getElementById('main-menu');
+
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('show');
+        });
+    </script>
+
+    <footer>
+        <a href="#top" id="fixed-button">To the top ↑</a>
+        <p>© 2025 Wire Frames – All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

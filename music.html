@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Frames - Music</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top"> <!-- ID används för "Till toppen"-länken -->
+
+<header>
+    <!-- Logo -->
+    <div class="logo">
+        <a href="index.html">
+            <img src="bilder/logo.png" alt="En bild på ett skivomslag med bandet Wire Frames logotyp. En dödskalle med bandets namn i pannan">
+        </a>
+    </div>
+
+    <!-- Hamburgermeny knapp -->
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+    <!-- Navigering -->
+    <nav>
+        <ul id="main-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="music.html" class="active">Music</a></li>
+            <li><a href="tour.html">Tour</a></li>
+            <li><a href="merch.html">Merch</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="content music-content">
+    <h2>Music</h2>
+
+    <!-- Albumsektion -->
+    <section aria-label="Album">
+        <h3 class="section-title">Albums</h3>
+        <div class="music-grid">
+            <article class="music-card">
+                <h3>Wire Frames (2025)</h3>
+                <figure>
+                    <img src="bilder/album.jpg" alt="Albumomslag till Wire Frames singel Flexbox, vilket är en inzooming av bilden på albumet" class="clickable">
+                    <figcaption>DT057G Records</figcaption>
+                </figure>
+                <a href="https://spotify.com" target="_blank" class="button">Spotify</a>
+                <a href="https://applemusic.com" target="_blank" class="button">Apple Music</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Singelsektion -->
+    <section aria-label="Singlar">
+        <h3 class="section-title">Singles</h3>
+        <div class="music-grid">
+            <article class="music-card">
+                <h3>Flexbox (2025)</h3>
+                <figure>
+                    <img src="bilder/singel1.jpg" alt="Albumomslag till Wire Frames singel Flexbox, vilket är en inzooming av bilden på albumet" class="clickable">
+                    <figcaption>DT057G Records</figcaption>
+                </figure>
+                <a href="https://spotify.com" target="_blank" class="button">Spotify</a>
+            </article>
+
+            <article class="music-card">
+                <h3>VSC (2024)</h3>
+                <figure>
+                    <img src="bilder/singel2.jpg" alt="Albumomslag till Wire Frames singel Visual Studio Code, vilket är en inzooming av bilden på albumet" class="clickable">
+                    <figcaption>DT057G Records</figcaption>
+                </figure>
+                <a href="https://spotify.com" target="_blank" class="button">Spotify</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <!-- Transparent placeholder som krävs för W3C -->
+    <img class="lightbox-content" id="lightbox-img" src="bilder/placeholder.png" alt="Förhandsvisning av bild">
+</div>
+
+<script>
+    // Lightbox-funktionalitet
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const close = document.querySelector(".close");
+
+    document.querySelectorAll(".clickable").forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+        });
+    });
+
+    close.addEventListener("click", () => lightbox.style.display = "none");
+
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.style.display = "none";
+    });
+
+    // Hamburgermeny-funktionalitet
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainMenu = document.getElementById('main-menu');
+    menuToggle.addEventListener('click', () => {
+        mainMenu.classList.toggle('show');
+    });
+</script>
+
+<footer>
+    <a href="#top" id="fixed-button">To the top ↑</a>
+    <p>© 2025 Wire Frames – All rights reserved.</p>
+</footer>
+
+</body>
+</html>

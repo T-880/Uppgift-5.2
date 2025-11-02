@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Frames - Tour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Gör sidan responsiv -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+    /* =========================================================
+     Responsivitets-block som staplas på varann vid mobilvisning
+    ========================================================= */
+
+        @media (max-width: 600px) {
+            .tour-table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                border: none;
+                box-shadow: none;
+            }
+
+            .tour-table table,
+            .tour-table thead,
+            .tour-table tbody,
+            .tour-table th,
+            .tour-table td,
+            .tour-table tr {
+                display: block;
+            }
+
+            .tour-table thead {
+                display: none;
+            }
+
+            .tour-table tr {
+                margin-bottom: 15px;
+                background-color: #222;
+                border-radius: 8px;
+                padding: 10px;
+                box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+            }
+
+            .tour-table td {
+                text-align: left;
+                padding: 8px 10px;
+                border: none;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .tour-table td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #f20d0d;
+            }
+
+            .ticket-btn {
+                width: 100%;
+                text-align: center;
+                margin-top: 8px;
+            }
+        }
+
+        /* NYTT: Mobilmeny-animering & justering */
+        @media (max-width: 768px) {
+            nav ul {
+                top: 70px;
+                right: 10px;
+                width: 220px;
+            }
+
+            nav ul.show {
+                display: flex;
+                animation: fadeIn 0.3s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        /* NYTT: Små layoutjusteringar på mobil */
+        @media (max-width: 500px) {
+            .logo img {
+                height: 60px;
+            }
+
+            main.content {
+                padding: 10px;
+            }
+
+            main.content h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body id="top"> <!-- ID används för "To the top"-länk -->
+
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="bilder/logo.png" alt="Wire Frames logotyp">
+            </a>
+        </div>
+
+        <!-- Hamburgermeny-knapp -->
+        <div class="menu-toggle" id="menu-toggle">
+            &#9776;
+        </div>
+
+        <!-- Huvudnavigering -->
+        <nav>
+            <ul id="main-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html" class="active">Tour</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <!-- Sidrubrik -->
+        <h2>Tour 2025</h2>
+
+        <!-- Turnétabell -->
+        <table class="tour-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th></th> <!-- Tom cell för biljettsknapp -->
+                </tr>
+            </thead>
+            <tbody>
+                <!-- NYTT: data-label tillagt för mobilvisning -->
+                <tr>
+                    <td data-label="City">Stockholm, SE</td>
+                    <td data-label="Venue">Debaser Strand</td>
+                    <td data-label="Date">15 November</td>
+                    <td data-label=""><a href="https://www.ticketmaster.se/" target="_blank"
+                            class="ticket-btn">TICKETS</a></td>
+                </tr>
+                <tr>
+                    <td data-label="City">Gothenburg, SE</td>
+                    <td data-label="Venue">Sprite Night Festival</td>
+                    <td data-label="Date">28 November</td>
+                    <td data-label=""><a href="https://www.ticketmaster.se/" target="_blank"
+                            class="ticket-btn">TICKETS</a></td>
+                </tr>
+                <tr>
+                    <td data-label="City">Malmö, SE</td>
+                    <td data-label="Venue">Plan B</td>
+                    <td data-label="Date">12 December</td>
+                    <td data-label=""><a href="https://www.ticketmaster.se/" target="_blank"
+                            class="ticket-btn">TICKETS</a></td>
+                </tr>
+                <tr>
+                    <td data-label="City">Copenhagen, DK</td>
+                    <td data-label="Venue">Stengade</td>
+                    <td data-label="Date">20 December</td>
+                    <td data-label=""><a href="https://www.ticketmaster.se/" target="_blank"
+                            class="ticket-btn">TICKETS</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        // Hamburgermeny-funktionalitet
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainMenu = document.getElementById('main-menu');
+
+        // Klick på hamburgermeny visar/döljer menyn
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('show');
+        });
+
+        // NYTT: Stäng menyn när man klickar på en länk
+        mainMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainMenu.classList.remove('show');
+            });
+        });
+    </script>
+
+    <footer>
+        <a href="#top" id="fixed-button">To the top ↑</a> <!-- Länk för att scrolla till toppen -->
+        <p>© 2025 Wire Frames – All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

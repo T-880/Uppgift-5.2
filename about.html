@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wire Frames - About</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top"> <!-- ID används för "To the top"-länk -->
+
+    <header>
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="bilder/logo.png"
+                    alt="Wire Frames logotyp, en vit dödskalle med svart text Wire Frames i pannan. A:et i ordet Frames är en röd anarkist-symbol">
+            </a>
+        </div>
+
+        <!-- Hamburgermeny-knapp för mobil -->
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+        <!-- Huvudnavigering -->
+        <nav>
+            <ul id="main-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="music.html">Music</a></li>
+                <li><a href="tour.html">Tour</a></li>
+                <li><a href="merch.html">Merch</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <!-- Huvudrubrik -->
+        <h2>We Are Wire Frames!</h2>
+
+        <!-- Bandhistorik -->
+        <section class="band-history">
+            <h3>Band History</h3>
+            <p>
+                Wire Frames is a hardcore melodic post-industrial electro punk band formed in 2021 in Gothenburg,
+                Sweden.
+                The band’s goal has always been to fill the void of energetic young acts on the hardcore melodic
+                post-industrial
+                electro punk scene. Since its inception, Wire Frames has toured all over Scandinavia, recently released
+                its debut
+                self-titled album, and has already performed at some of the biggest festivals in their home country of
+                Sweden.
+            </p>
+        </section>
+
+        <!-- Bandmedlemmar -->
+        <section class="band-members">
+            <h3>Members</h3>
+            <div class="members-grid">
+                <div>
+                    <h4>Max Power</h4>
+                    <p>Lead Vocals, Theremin</p>
+                </div>
+                <div>
+                    <h4>Maj-Britt Sjöblom</h4>
+                    <p>Bass, Flute</p>
+                </div>
+                <div>
+                    <h4>Smörgossen</h4>
+                    <p>Drums, Marimba</p>
+                </div>
+                <div>
+                    <h4>Joker from Rederiet</h4>
+                    <p>Keyboard, Wine Glasses</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sociala medier -->
+        <section class="social-media">
+            <h3>Follow us on social media!</h3>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" target="_blank">
+                    <img src="bilder/facebook.png" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/" target="_blank">
+                    <img src="bilder/instagram.png" alt="Instagram">
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Hamburgermeny-funktionalitet
+        const menuToggle = document.getElementById('menu-toggle'); // Hämtar hamburgermeny-knappen
+        const mainMenu = document.getElementById('main-menu');     // Hämtar huvudmenyn
+
+        // Visa/dölj menyn vid klick
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('show');
+        });
+    </script>
+
+    <footer>
+        <a href="#top" id="fixed-button">To the top ↑</a> <!-- Länk för att scrolla till toppen -->
+        <p>© 2025 Wire Frames – All rights reserved.</p> <!-- Copyright -->
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,731 @@
+/* =========================================================
+   GRUNDINSTÄLLNINGAR
+   ---------------------------------------------------------
+   Globala inställningar: marginaler, typsnitt och baslayout.
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================================================
+   HEADER & NAVIGATION
+   ---------------------------------------------------------
+   Hanterar logotyp, huvudmeny och mobilmeny.
+========================================================= */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    border-bottom: 2px solid #f20d0d;
+}
+
+/* --- Logotyp --- */
+.logo {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    height: 80px;
+}
+
+/* --- Navigationsmeny --- */
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    border: 2px solid #f20d0d;
+    border-radius: 10px;
+    padding: 5px 20px;
+    background-color: #111;
+}
+
+nav li {
+    margin: 0 15px;
+}
+
+/* --- Menylänkar --- */
+nav a {
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: #fff;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #f20d0d;
+}
+
+nav a.active {
+    background-color: #f20d0d;
+    box-shadow: 0 0 10px #f20d0d;
+}
+
+nav a.active:hover {
+    background-color: #ff4d4d;
+}
+
+/* --- Hamburgermeny (mobil) --- */
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* =========================================================
+   HUVUDINNEHÅLL
+   ---------------------------------------------------------
+   Layout för sidans huvudinnehåll (main).
+========================================================= */
+
+main.content {
+    padding: 20px;
+    flex: 1;
+}
+
+/* ---------------------------------------------------------
+   HERO-SEKTION
+   ---------------------------------------------------------
+   Används som introduktion på startsidan.
+--------------------------------------------------------- */
+
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #f20d0d;
+}
+
+.hero p {
+    margin: 15px 0;
+    text-align: center; /* Centrerar p */
+}
+
+.hero figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.hero figure img.album-cover {
+    max-width: 300px;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   KNAPPAR
+   ---------------------------------------------------------
+   Standardknappar och interaktiva element.
+========================================================= */
+
+.button,
+.clear-cart-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f20d0d;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    border: none;
+    text-align: center;
+}
+
+.button:hover,
+.clear-cart-btn:hover {
+    background-color: #d10a0a;
+}
+
+/* =========================================================
+   KORTLAYOUT: NYHETER & MERCH
+   ---------------------------------------------------------
+   Grid-layout för produkter, album och nyhetskort.
+========================================================= */
+
+.news-grid,
+.merch-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* --- Kortdesign --- */
+.news-card,
+.merch-card {
+    background-color: #222;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover,
+.merch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5);
+}
+
+/* --- Rubriker & bilder --- */
+.news-card h3,
+.merch-card h3 {
+    margin-bottom: 10px;
+    color: #f20d0d;
+}
+
+.news-card img,
+.merch-card img,
+.clickable {
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card img:hover,
+.merch-card img:hover,
+.clickable:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+.news-card p,
+.merch-card p {
+    text-align: center; /* Centrerar p */
+}
+
+/* =========================================================
+   LIGHTBOX
+   ---------------------------------------------------------
+   Förstorar bilder i ett mörkt överlägg.
+========================================================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid #f20d0d;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* =========================================================
+   VARUKORG
+   ---------------------------------------------------------
+   Layout och stil för kundvagnsfunktion.
+========================================================= */
+
+.cart {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+    max-width: 300px;
+    margin: 40px auto;
+    color: #fff;
+    text-align: center;
+}
+
+.cart ul {
+    list-style: none;
+    margin-bottom: 15px;
+    padding-left: 0;
+}
+
+.cart li {
+    padding: 5px 0;
+    border-bottom: 1px solid #444;
+}
+
+.cart-total {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* =========================================================
+   FOOTER
+   ---------------------------------------------------------
+   Enkel sidfot med "Till toppen"-knapp.
+========================================================= */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #000;
+}
+
+#fixed-button {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #f20d0d;
+}
+
+/* =========================================================
+   SOCIALA MEDIER
+   ---------------------------------------------------------
+   Ikoner och länkar till bandets sociala kanaler.
+========================================================= */
+
+.social-media {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.social-icons img {
+    width: 40px;
+    height: 40px;
+}
+
+/* =========================================================
+   TYPOGRAFI
+   ---------------------------------------------------------
+   Standardrubriker för huvudinnehåll.
+========================================================= */
+
+main.content h2 {
+    text-align: center;
+    color: #f20d0d;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 40px;
+    font-size: 2.2rem;
+}
+
+/* =========================================================
+   RESPONSIV DESIGN
+   ---------------------------------------------------------
+   Anpassningar för mindre skärmar (mobil/surfplatta).
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /* --- Header layout --- */
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+    }
+
+    .logo {
+        text-align: left;
+        margin-bottom: 0;
+        order: 1;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    /* --- Mobilmeny --- */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background-color: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px solid #f20d0d;
+        z-index: 998;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav li {
+        margin: 15px 0;
+    }
+
+    nav a {
+        padding: 10px 15px;
+        display: block;
+        text-align: left;
+    }
+
+    .news-grid,
+    .merch-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================================
+   ABOUT-SIDA
+   ---------------------------------------------------------
+   Sektioner för bandhistorik och medlemmar.
+========================================================= */
+
+.band-history,
+.band-members {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #222;
+    padding: 25px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+.band-history h3,
+.band-members h3 {
+    text-align: center;
+    color: #f20d0d;
+    margin-bottom: 20px;
+}
+
+.band-history p,
+.band-members p {
+    text-align: center; /* Centrerar p */
+    line-height: 1.8;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.members-grid h4 {
+    color: #f20d0d;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.members-grid p {
+    text-align: center;
+}
+
+/* =========================================================
+   CONTACT-SIDA
+   ---------------------------------------------------------
+   Formulär, bekräftelse och layout.
+========================================================= */
+
+form {
+    max-width: 600px;
+    margin: 0 auto 50px;
+    background-color: #222;
+    padding: 25px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+legend {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #f20d0d;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #f20d0d;
+    background-color: #111;
+    color: #fff;
+    font-size: 1rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    background-color: #f20d0d;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    margin-right: 10px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #c10b0b;
+}
+
+#confirmation {
+    text-align: center;
+    color: #f20d0d;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+/* =========================================================
+   MUSIC-SIDA
+   ---------------------------------------------------------
+   Albumlayout och knappar för musikspelare.
+========================================================= */
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px auto 40px;
+    max-width: 500px;
+}
+
+.music-card {
+    background-color: #222;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5);
+}
+
+.music-card img {
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.music-card img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+.music-card p {
+    text-align: center; /* Centrerar p */
+}
+
+.music-card .button {
+    padding: 10px 20px;
+    background-color: #f20d0d;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 10px;
+}
+
+.music-card .button:hover {
+    background-color: #d10a0a;
+}
+
+/* =========================================================
+   TOUR-SIDA
+   ---------------------------------------------------------
+   Tabell med turnédatum och biljettknappar.
+========================================================= */
+
+.tour-table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    text-align: center;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+.tour-table th,
+.tour-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f20d0d;
+    color: #fff;
+}
+
+.tour-table th {
+    background-color: #222;
+    font-size: 18px;
+}
+
+.tour-table tr:hover {
+    background-color: #2a2a2a;
+}
+
+.ticket-btn {
+    background-color: #f20d0d;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.ticket-btn:hover {
+    background-color: #000;
+}
+
+@media (max-width: 768px) {
+    .tour-table {
+        width: 95%;
+    }
+}
+
+/* RESPONSIV TABELL */
+@media (max-width: 600px) {
+    .tour-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        border: none;
+        box-shadow: none;
+    }
+
+    .tour-table table,
+    .tour-table thead,
+    .tour-table tbody,
+    .tour-table th,
+    .tour-table td,
+    .tour-table tr {
+        display: block;
+    }
+
+    .tour-table thead {
+        display: none;
+    }
+
+    .tour-table tr {
+        margin-bottom: 15px;
+        background-color: #222;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+    }
+
+    .tour-table td {
+        text-align: left;
+        padding: 8px 10px;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .tour-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #f20d0d;
+    }
+
+    .ticket-btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 8px;
+    }
+}
+
+/* =========================================================
+   GLOBALT FÖR ALLA <P> ELEMENT
+========================================================= */
+p {
+    text-align: center; /* Centrerar alla p på samtliga sidor */
+}
+
+/* =========================================================
+   GLOBALT FÖR ALLA <H>-ELEMENT
+========================================================= */
+h1, h2, h3, h4, h5, h6 {
+    text-align: center; /* Centrerar alla rubriker på samtliga sidor */
+}
+
